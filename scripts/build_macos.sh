@@ -15,16 +15,4 @@ codesign --verify --strict dist/twinkly-cli
 uv run --locked --no-sync python scripts/smoke_binary.py dist/twinkly-cli
 
 version="$(uv run --locked --no-sync python -c 'from twinkly_wall import __version__; print(__version__)')"
-archive="twinkly-cli-${version}-darwin-arm64.tar.gz"
-stage="$(mktemp -d)"
-trap 'rm -rf "$stage"' EXIT
-cp dist/twinkly-cli "$stage/twinkly-cli"
-mkdir -p "$stage/examples" "$stage/checks"
-cp config/cards.example.yaml config/settings.example.yaml "$stage/examples/"
-cp scripts/smoke_binary.py "$stage/checks/"
-tar -czf "dist/$archive" -C "$stage" .
-(
-  cd dist
-  shasum -a 256 "$archive" > "$archive.sha256"
-)
-echo "Built dist/$archive and dist/$archive.sha256"
+bash scripts/package_cli_binary.sh darwin-arm64 "$version"

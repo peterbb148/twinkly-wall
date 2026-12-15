@@ -4,6 +4,9 @@
 provides on-demand cards, text and previews. Update scripts and services to use
 the new commands. Existing settings and playlists use the same paths.
 
+Native CLI archives built with the current packaging scripts include the project's
+[MIT license](../LICENSE) at the archive root.
+
 ## Install with GitHub CLI
 
 From this repository's checkout, authenticate `gh` with an account that can

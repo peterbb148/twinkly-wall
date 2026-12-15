@@ -72,3 +72,10 @@ data. The captures use public example settings, with no brand graphics,
 third-party characters, or deployment values. These findings are scoped to
 the [three gallery files](gallery/README.md). Historical releases and the
 other items above retain their separate review status.
+
+## Project license in future native archives
+
+The native builders now use a shared archive packager that includes the root
+`LICENSE` and verifies the archived bytes before writing the checksum. This
+covers newly built macOS, Ubuntu, and Raspberry Pi archives. The prior retained
+archives are unchanged. The third-party notice inventory remains separate.
