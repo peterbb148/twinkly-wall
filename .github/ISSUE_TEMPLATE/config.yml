@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Report a security vulnerability privately
-    url: https://github.com/peterbb148/twinkly-wall/security/advisories/new
-    about: Use GitHub private reporting for vulnerability details.
+- name: Report a security vulnerability privately
+  url: https://github.com/peterbb148/twinkly-wall/security/advisories/new
+  about: Use GitHub private reporting for vulnerability details.
+- name: Report a Twinkly MCP server or API issue
+  url: https://github.com/peterbb148/twinkly-mcp/issues
+  about: For the command server, HTTP or MCP APIs, and phone remote.

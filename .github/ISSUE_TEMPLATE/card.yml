@@ -1,0 +1,54 @@
+name: New card proposal
+description: Propose a new display card. A physical wall is optional.
+labels:
+- enhancement
+body:
+- type: markdown
+  attributes:
+    value: |-
+      Remove credentials, device addresses, and private information from reports
+      and attachments. Report vulnerabilities through [private reporting](https://github.com/peterbb148/twinkly-wall/security/advisories/new).
+      For issues with the server, HTTP or MCP API, or phone remote, use
+      [Twinkly MCP](https://github.com/peterbb148/twinkly-mcp/issues).
+- type: textarea
+  id: behavior
+  attributes:
+    label: Card behavior
+    description: Describe what the card displays, how it changes, and when it ends.
+  validations:
+    required: true
+- type: dropdown
+  id: orientation
+  attributes:
+    label: Orientation
+    description: Choose the intended display layout.
+    options:
+    - Horizontal
+    - Vertical
+    - Both
+    - Undecided
+  validations:
+    required: true
+- type: textarea
+  id: configuration
+  attributes:
+    label: Configuration
+    description: Describe options or data inputs, if any.
+  validations:
+    required: false
+- type: textarea
+  id: preview
+  attributes:
+    label: Preview ideas
+    description: Suggest terminal or GIF verification. A device, GIF, or mockup is
+      optional.
+  validations:
+    required: true
+- type: textarea
+  id: assets
+  attributes:
+    label: Asset provenance
+    description: If proposing third-party content, include its source, permission,
+      and attribution.
+  validations:
+    required: false
