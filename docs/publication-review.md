@@ -10,9 +10,16 @@ revisions.
 | Surface | Evidence |
 | --- | --- |
 | Current source | The bottle image and both Wi-Fi setup scripts named in #74 are absent. The demo has no reference to the removed image. The PyInstaller spec declares no project data files, and the smoke check generates unbranded PPM images. |
-| Tagged source | All five public tags, from `v0.1.0` through `v0.2.3`, contain the bottle image and both scripts. Each tag has a GitHub release with zero uploaded assets. GitHub's generated source archives still reflect those tagged trees. |
+| Live tags and source archives | All five public tags, from `v0.1.0` through `v0.2.3`, were checked in a fresh mirror. Each tag has a GitHub release with zero uploaded assets. None of the five downloaded GitHub source archives contains the flagged image or scripts. |
+| Public branches and pull-request refs | At `cf961ce`, 48 branch refs and five tag refs reached 207 commits. None of those commits has history for the three flagged paths. Of 60 advertised pull-request refs, 27 reach at least one of the flagged paths in history. Some older commits remain accessible from GitHub by SHA. |
 | Retained binaries | The three non-expired archives in [run 46150129295](https://github.com/peterbb148/twinkly-wall/actions/runs/46150129295) were built from `cfba604`. Checksums matched for macOS ARM64, Raspberry Pi ARM64 and Ubuntu ARM64. The tar member lists and recursive PyInstaller archive listings contain none of the three flagged filenames. |
 | Older artifacts | The GitHub Actions artifact listing exposed only the three archives above. Expired and deleted artifacts, and copies distributed outside GitHub, were outside this inspection. |
+
+The earlier tag inventory used stale tags from a local checkout. Check tags
+against a fresh remote mirror before drawing conclusions about published files.
+The current `v0.2.3` tag resolves to `d0cca42` and still has the old author
+metadata and no project license. The other publication entries below remain
+under review.
 
 The retained archives predate #93. Current source has an MIT license, verified
 by GitHub after #110. The release tag and retained binary tarballs lack a
@@ -23,7 +30,7 @@ and verify the license and third-party notices that actually ship in each format
 
 | Item | Evidence and follow-up |
 | --- | --- |
-| Historical bottle image | The image was introduced with local image support and remains in tagged source. No redistribution permission was established in this review. Obtain documented permission or approve separate remediation of public copies. |
+| Historical bottle image | The image was introduced with local image support and remains reachable through older pull requests. No redistribution permission was established in this review. Obtain documented permission or approve separate remediation of public copies. |
 | Current branding and characters | Source still includes a Carlsberg Research Lab card and Pac-Man-themed cards. Review the names and programmatically drawn material with the relevant rights holders before promoting demos. |
 | Bitmap glyphs | The repository contains inline glyph tables dating to the initial source. No standalone font file was found. Confirm the origin and document any attribution required for the glyph data. |
 | Binary dependencies | The recursive listings show bundled third-party components. Inventory their notices against the next binary builds and record which notices the archives carry. |
@@ -36,9 +43,12 @@ visibility requires separate authorization.
 
 ## Repeat the inventory
 
-1. Use `git ls-tree -r --name-only <revision>` for the default branch and each
-   published tag. Record the commit behind each tag with
-   `git rev-parse '<tag>^{commit}'`.
+1. Create a fresh mirror in a temporary directory with `git clone --mirror`.
+   Inspect branch and tag reachability separately from `refs/pull/*`. Use
+   `git log <ref> -- <path>` to check history and
+   `git ls-tree -r --name-only <revision>` to check a tip. Record the commit
+   behind each tag with `git rev-parse '<tag>^{commit}'`. Download and list
+   the current GitHub-generated source archives to check their packaged trees.
 2. Compare `gh release list` and the release asset lists with the Actions
    artifact listing. Record each artifact's workflow run and source commit.
 3. Download the retained artifacts with `gh run download <run-id> --dir <dir>`.
