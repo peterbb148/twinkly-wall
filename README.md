@@ -209,6 +209,9 @@ See the [contributor guide](CONTRIBUTING.md) for fork setup, hardware-free previ
 local CI checks, and the pull request process. The [first-card tutorial](docs/FIRST_CARD.md)
 walks through a complete animation without hardware.
 
+Before a pull request can merge, its branch must be current with `main`,
+Required CI must pass, and review conversations must be resolved.
+
 ## Project Structure
 
 ```
