@@ -113,3 +113,10 @@ merge. Check Dependabot's update logs if a run fails or produces no PRs.
 Security updates are triggered separately from weekly version updates. Triage
 alerts privately. The locked dependency audit checks versions already in the
 lockfile and is separate from Dependabot's update jobs.
+
+The [locked dependency audit workflow](.github/workflows/dependency-audit.yml)
+runs on Wednesdays at 06:23 UTC on the default branch. The maintainer can
+also run **Locked dependency audit** manually in Actions. This workflow
+only audits the lockfile and has no binary or publishing jobs. Reproduce it
+with uv 0.12.5 and `uv audit --locked --python-version 3.11`. The maintainer
+triages failed runs and tracks fixes through the normal PR and review process.
