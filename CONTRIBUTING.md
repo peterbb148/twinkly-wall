@@ -98,3 +98,18 @@ Check the PR's merge panel before marking it ready. Update your branch with
 enforcing branch freshness and resolved conversations.
 [Issue #109](https://github.com/peterbb148/twinkly-wall/issues/109) tracks
 required dependency review and CodeQL checks.
+
+## Dependency maintenance
+
+[Dependabot](.github/dependabot.yml) checks uv dependencies and GitHub Actions
+weekly, with up to three open version-update PRs per ecosystem. As in Twinkly
+MCP, minor and patch Python updates can share a PR. Major Python updates and
+Actions updates stay separate so reviewers can assess them individually.
+
+Review the resolved changes in `uv.lock` and keep Actions pinned to full commit
+SHAs. Automated PRs go through maintainer review and **Required CI** before
+merge. Check Dependabot's update logs if a run fails or produces no PRs.
+
+Security updates are triggered separately from weekly version updates. Triage
+alerts privately. The locked dependency audit checks versions already in the
+lockfile and is separate from Dependabot's update jobs.
