@@ -264,6 +264,11 @@ weather:
 5. @peterbb148 reviews and approves changes before they merge. Push fixes to the
    same branch so reviewers can verify the updated diff and CI can rerun.
 
+## Security
+
+See the [security policy](SECURITY.md) for supported versions and private vulnerability reporting.
+
+
 ## License
 
 [MIT License](LICENSE) © 2025 Peter Birkholm-Buch.
