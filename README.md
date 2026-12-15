@@ -266,4 +266,4 @@ weather:
 
 ## License
 
-MIT
+[MIT License](LICENSE) © 2025 Peter Birkholm-Buch.
