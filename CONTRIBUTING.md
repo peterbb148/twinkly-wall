@@ -98,8 +98,11 @@ evidence in the PR and describe any device testing separately.
 Check the merge panel before merging. If GitHub reports that your branch is out
 of date, update it from `main`, then wait for the rerun and any fresh review.
 Reply to feedback and resolve review conversations after addressing them.
+The [Security workflow](.github/workflows/security.yml) runs dependency
+review and CodeQL for Python and GitHub Actions on PRs. CodeQL also runs on
+`main` and weekly. The checks run independently of the binary build scope.
 [Issue #109](https://github.com/peterbb148/twinkly-wall/issues/109) tracks
-required dependency review and CodeQL checks. The
+verification and adding them to the required merge checks. The
 [external fork trial](https://github.com/peterbb148/twinkly-wall/issues/100)
 tracks validation of the contributor path.
 
