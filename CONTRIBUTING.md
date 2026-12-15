@@ -87,17 +87,21 @@ evidence in the PR and describe any device testing separately.
 3. Push review fixes to the same branch and respond to review threads. Each
    revision needs passing checks and a fresh approval if GitHub dismissed the
    previous approval.
-4. Contributor PRs require code-owner approval and **Required CI**. The sole
-   owner has a PR-only exception for the review rule on owner-authored PRs.
-   Required CI still applies. GitHub protects `main` against force pushes and
-   deletion.
+4. GitHub requires **Required CI** to pass, the PR branch to be up to date with
+   `main`, and all review conversations to be resolved. Contributor PRs also
+   require a code-owner approval. New commits dismiss stale approvals.
+5. The sole owner has a PR-only exception for the approval rule, used for
+   owner-authored PRs after review. The separate ruleset with no bypass still
+   requires CI, branch freshness, and resolved conversations. It also protects
+   `main` against force pushes and deletion.
 
-Check the PR's merge panel before marking it ready. Update your branch with
-`main` when needed and resolve review conversations with the reviewer.
-[Issue #108](https://github.com/peterbb148/twinkly-wall/issues/108) tracks
-enforcing branch freshness and resolved conversations.
+Check the merge panel before merging. If GitHub reports that your branch is out
+of date, update it from `main`, then wait for the rerun and any fresh review.
+Reply to feedback and resolve review conversations after addressing them.
 [Issue #109](https://github.com/peterbb148/twinkly-wall/issues/109) tracks
-required dependency review and CodeQL checks.
+required dependency review and CodeQL checks. The
+[external fork trial](https://github.com/peterbb148/twinkly-wall/issues/100)
+tracks validation of the contributor path.
 
 ## Dependency maintenance
 
