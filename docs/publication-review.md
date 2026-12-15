@@ -33,3 +33,20 @@ The current cleanup supports the scope of #74. The open items above need
 documented decisions and verification before the publication review can close.
 Any history rewrite, removal of published material, or change in repository
 visibility requires separate authorization.
+
+## Repeat the inventory
+
+1. Use `git ls-tree -r --name-only <revision>` for the default branch and each
+   published tag. Record the commit behind each tag with
+   `git rev-parse '<tag>^{commit}'`.
+2. Compare `gh release list` and the release asset lists with the Actions
+   artifact listing. Record each artifact's workflow run and source commit.
+3. Download the retained artifacts with `gh run download <run-id> --dir <dir>`.
+   Verify each checksum with `shasum -a 256 -c <checksum-file>` and list tar
+   members with `tar -tzf <archive>`.
+4. Extract only the bundled executable to a temporary directory. Inspect it
+   without executing it using
+   `uv run --locked --group build pyi-archive_viewer -r -b <executable>`.
+   Check the output for the removed filenames and for license and notice files.
+   An archive filename inventory cannot establish the provenance or license
+   coverage of every bundled component.
