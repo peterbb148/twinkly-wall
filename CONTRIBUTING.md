@@ -8,9 +8,12 @@ For server changes, see the [Twinkly MCP contributor guide](https://github.com/p
 
 Search the [issue tracker](https://github.com/peterbb148/twinkly-wall/issues) before
 opening a bug, feature, or card proposal. Describe the outcome and how to verify
-it, then agree on scope with the maintainer. Check the
-[starter issues](https://github.com/peterbb148/twinkly-wall/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
-for ideas. Use the private channel in the [security policy](SECURITY.md) for
+it, then agree on scope with the maintainer. Look for [good first issues](https://github.com/peterbb148/twinkly-wall/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+or browse [help wanted](https://github.com/peterbb148/twinkly-wall/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+The starter issues describe their setup and verification, including whether you
+need hardware or privileged access. For server or API work, see
+[Twinkly MCP starter issues](https://github.com/peterbb148/twinkly-mcp/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+Use the private channel in the [security policy](SECURITY.md) for
 vulnerabilities. The [code of conduct issue](https://github.com/peterbb148/twinkly-wall/issues/99)
 tracks the policy for participation and conduct reports.
 
