@@ -1,0 +1,96 @@
+# Contributing to Twinkly Wall
+
+Twinkly Wall owns cards, rendering, playlists, and output to the display.
+Twinkly MCP owns the server, HTTP and MCP APIs, command queue, and phone remote.
+For server changes, see the [Twinkly MCP contributor guide](https://github.com/peterbb148/twinkly-mcp/blob/master/CONTRIBUTING.md).
+
+## Start with an issue
+
+Search the [issue tracker](https://github.com/peterbb148/twinkly-wall/issues) before
+opening a bug, feature, or card proposal. Describe the outcome and how to verify
+it, then agree on scope with the maintainer. Check the
+[starter issues](https://github.com/peterbb148/twinkly-wall/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+for ideas. Use the private channel in the [security policy](SECURITY.md) for
+vulnerabilities. The [code of conduct issue](https://github.com/peterbb148/twinkly-wall/issues/99)
+tracks the policy for participation and conduct reports.
+
+## Set up a fork
+
+Fork the repository on GitHub. Replace `YOUR_GITHUB_LOGIN` with your GitHub login
+and use your issue number in the branch name.
+
+```bash
+git clone git@github.com:YOUR_GITHUB_LOGIN/twinkly-wall.git
+cd twinkly-wall
+git remote add upstream git@github.com:peterbb148/twinkly-wall.git
+git fetch upstream main
+git switch -c 123-example-change upstream/main
+```
+
+Install uv 0.12.5 to match [CI](.github/workflows/ci.yml). The following commands
+use Python 3.11 and the locked dependencies. The clock previews run locally
+without a Twinkly device, an MCP server, or credentials.
+
+```bash
+uv --version
+uv sync --locked --python 3.11
+uv run --locked twinkly-cli say preview clock --duration 3
+uv run --locked twinkly-cli say preview clock --duration 3 --gif /tmp/twinkly-clock.gif
+```
+
+The first preview plays in the terminal. The second writes a GIF you can attach
+to your pull request. See the [CLI guide](docs/CLI.md) for orientation options
+and playlist examples. The [architecture and local integration issue](https://github.com/peterbb148/twinkly-wall/issues/101)
+tracks the walkthrough for running Wall with MCP locally.
+
+## Develop and verify
+
+Follow the existing Python style and keep changes scoped to the issue. Add or
+update tests for changed behavior and update user-facing documentation in the
+same PR. For card changes, check the supported horizontal and vertical layouts
+and state which orientations you exercised. For artwork, include the source,
+permission to redistribute, and any required attribution. Use public-safe
+sample configuration and redact device addresses and credentials from logs.
+
+Run the same core checks as CI. The coverage gate is 81% overall across the
+four selected targets and 81% for each target individually.
+
+```bash
+uv audit --locked --python-version 3.11
+uv run --locked pytest --cov=twinkly_wall.cli --cov=scripts.retain_binaries \
+  --cov=twinkly_wall.command --cov=twinkly_wall.outputs.gif \
+  --cov-branch --cov-report=term-missing --cov-fail-under=81
+uv run --locked coverage report --include='scripts/retain_binaries.py' --fail-under=81
+uv run --locked coverage report --include='src/twinkly_wall/cli.py' --fail-under=81
+uv run --locked coverage report --include='src/twinkly_wall/command.py' --fail-under=81
+uv run --locked coverage report --include='src/twinkly_wall/outputs/gif.py' --fail-under=81
+uv run --locked ruff check src/ tests/ scripts/ packaging/
+uv run --locked ruff format --check src/ tests/ scripts/ packaging/
+```
+
+Changes to the CLI entry points or daemon trigger platform binary build and
+install checks. **Required CI** checks that the applicable jobs passed and that
+out-of-scope binary jobs were skipped. Include command results and visual
+evidence in the PR and describe any device testing separately.
+
+## Open a pull request
+
+1. Push to your fork and open a draft PR targeting `peterbb148:main`. Include
+   `Closes #123` with your issue number, a summary, and your test results.
+2. GitHub may ask the maintainer to approve the first workflow run from a fork.
+   When **Required CI** passes and your change is ready, mark the same PR
+   **Ready for review**.
+3. Push review fixes to the same branch and respond to review threads. Each
+   revision needs passing checks and a fresh approval if GitHub dismissed the
+   previous approval.
+4. Contributor PRs require code-owner approval and **Required CI**. The sole
+   owner has a PR-only exception for the review rule on owner-authored PRs.
+   Required CI still applies. GitHub protects `main` against force pushes and
+   deletion.
+
+Check the PR's merge panel before marking it ready. Update your branch with
+`main` when needed and resolve review conversations with the reviewer.
+[Issue #108](https://github.com/peterbb148/twinkly-wall/issues/108) tracks
+enforcing branch freshness and resolved conversations.
+[Issue #109](https://github.com/peterbb148/twinkly-wall/issues/109) tracks
+required dependency review and CodeQL checks.
