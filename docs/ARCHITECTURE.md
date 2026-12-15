@@ -105,8 +105,8 @@ TWINKLY_API_KEY=local-smoke-test uv run --locked twinkly-cli wall --terminal \
   --mcp-only --mcp-server http://127.0.0.1:18765 --settings "$demo_dir/settings.yaml"
 ```
 
-Wait until Wall logs that it registered cards. In a third terminal, queue a
-message on the local server.
+Wait until Wall logs `Starting MCP-only loop`. This indicates that initial queue
+synchronization has finished. In a third terminal, queue a message on the local server.
 
 ```bash
 curl --fail --silent --show-error http://127.0.0.1:18765/health
