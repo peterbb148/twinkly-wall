@@ -7,7 +7,7 @@ the daemon. For remote commands and the phone interface, see the companion
 [Twinkly MCP server](https://github.com/peterbb148/twinkly-mcp).
 
 [Get started](#quick-start) · [Contribute](CONTRIBUTING.md) ·
-[Build your first card](docs/FIRST_CARD.md)
+[Build your first card](docs/FIRST_CARD.md) · [Animation gallery](docs/gallery/README.md)
 
 ## Features
 

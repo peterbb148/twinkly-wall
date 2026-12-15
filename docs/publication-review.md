@@ -50,3 +50,15 @@ visibility requires separate authorization.
    Check the output for the removed filenames and for license and notice files.
    An archive filename inventory cannot establish the provenance or license
    coverage of every bundled component.
+
+## Gallery captures
+
+The gallery assessment covers three new GIFs rendered from Twinkly Wall's
+procedural cards at `1580505`. Their source history traces to maintainer-authored
+changes for `rainbow` (`df14d9f`), `starfield` (`19d4c5e`), and
+`torch_vertical` (`026b3e9`). The renderers create RGB pixels from numeric
+color and geometry and do not read external images, fonts, sound, or service
+data. The captures use public example settings, with no brand graphics,
+third-party characters, or deployment values. These findings are scoped to
+the [three gallery files](gallery/README.md). Historical releases and the
+other items above retain their separate review status.
