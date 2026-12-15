@@ -1,6 +1,13 @@
 # Twinkly Wall
 
-A Raspberry Pi-controlled LED billboard using Twinkly Matrix 500 (10×50 pixel display) for office Christmas fun.
+Twinkly Wall is a Python CLI and playlist runner for the 10×50 Twinkly Matrix
+500 LED wall. Preview animations in your terminal or record them as GIFs
+without a physical display. To drive the wall, configure the device and run
+the daemon. For remote commands and the phone interface, see the companion
+[Twinkly MCP server](https://github.com/peterbb148/twinkly-mcp).
+
+[Get started](#quick-start) · [Contribute](CONTRIBUTING.md) ·
+[Build your first card](docs/FIRST_CARD.md)
 
 ## Features
 
