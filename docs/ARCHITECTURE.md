@@ -30,11 +30,12 @@ and [local server walkthrough](https://github.com/peterbb148/twinkly-mcp/blob/ma
 ## Cards and frames
 
 The [card base and registry](../src/twinkly_wall/cards/base.py) define
-`Card.frames(context)`. A card receives the display dimensions and available
-data sources through `CardContext` and yields an RGB frame and a hold time in
-seconds. Duration and repeat behavior come from the card and its configuration.
-The preview or scheduler consumes the iterator and holds each displayed frame
-for the requested time.
+`Card.frames(context)`. `CardContext` provides configuration, orientation, and
+available data sources. Each card chooses its canvas dimensions using the
+constants in [types.py](../src/twinkly_wall/types.py) and yields an RGB frame
+and a hold time in seconds. Duration and repeat behavior come from the card
+and its configuration. The preview or scheduler consumes the iterator and
+holds each displayed frame for the requested time.
 
 A new Python card implements `Card`, registers a unique type with
 `@register_card`, and is imported by [cards/__init__.py](../src/twinkly_wall/cards/__init__.py).
