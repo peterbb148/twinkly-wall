@@ -41,7 +41,8 @@ uv run --locked twinkly-cli say preview clock --duration 3 --gif /tmp/twinkly-cl
 The first preview plays in the terminal. The second writes a GIF you can attach
 to your pull request. See the [CLI guide](docs/CLI.md) for orientation options
 and playlist examples. The [architecture guide](docs/ARCHITECTURE.md) traces
-preview, playlists, and local integration with Twinkly MCP.
+preview, playlists, and local integration with Twinkly MCP. Use the [first-card tutorial](docs/FIRST_CARD.md)
+to build and test your own animation.
 
 ## Develop and verify
 

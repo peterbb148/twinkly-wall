@@ -199,7 +199,8 @@ uv run twinkly-cli say mcp -i 5
 ## Contributing
 
 See the [contributor guide](CONTRIBUTING.md) for fork setup, hardware-free previews,
-local CI checks, and the pull request process.
+local CI checks, and the pull request process. The [first-card tutorial](docs/FIRST_CARD.md)
+walks through a complete animation without hardware.
 
 ## Project Structure
 
