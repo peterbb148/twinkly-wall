@@ -108,3 +108,13 @@ Python's interactive line editor and checks the native inputs for separate
 Readline binaries. Use the archive viewer to check both names in a new
 Raspberry Pi build, and run the standard clean-install and CLI smoke checks.
 [Debian Readline package](https://packages.debian.org/en/trixie/libreadline8t64)
+
+## Linux system package notices
+
+The Ubuntu and Raspberry Pi builds map the shared libraries and extensions
+collected from the system library directories to the installed Debian package
+database. The archive's `third-party-notices/linux-packages/contents.tsv`
+records the bundled path, package, and installed version. The same directory
+contains the packages' copyright files and the common license texts those
+files reference. A build stops if a system file cannot be attributed.
+[Debian copyright files](https://www.debian.org/doc/debian-policy/ch-docs.html#copyright-information)

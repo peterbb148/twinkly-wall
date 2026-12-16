@@ -22,11 +22,17 @@ if any(
 ):
     raise SystemExit("The native CLI bundle unexpectedly contains Readline.")
 collect_notices = run_path(str(root / "scripts" / "bundled_notices.py"))["collect_notices"]
+notice_directory = Path(workpath) / "third-party-notices"
 collect_notices(
     (source for entries in (a.scripts, a.pure, a.binaries, a.datas) for _, source, _ in entries),
     distributions(),
-    Path(workpath) / "third-party-notices",
+    notice_directory,
 )
+if sys.platform == "linux":
+    collect_linux_notices = run_path(str(root / "scripts" / "linux_package_notices.py"))[
+        "collect_linux_notices"
+    ]
+    collect_linux_notices(a.binaries, notice_directory / "linux-packages")
 copyfile(
     Path(get_path("stdlib")) / "LICENSE.txt",
     Path(workpath) / "PYTHON-LICENSE.txt",
