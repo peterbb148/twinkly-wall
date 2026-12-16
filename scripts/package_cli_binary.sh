@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Package the platform executable built by the native build scripts.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+platform="${1:?Expected the release platform}"
+version="${2:?Expected the package version}"
+case "$platform" in
+  darwin-arm64|ubuntu-arm64|raspberry-pi-arm64) ;;
+  *) printf 'Unknown release platform: %s\n' "$platform" >&2; exit 2 ;;
+esac
+
+archive="twinkly-cli-$version-$platform.tar.gz"
+stage="$(mktemp -d)"
+trap 'rm -rf "$stage"' EXIT
+
+mkdir -p "$stage/examples"
+cp dist/twinkly-cli LICENSE "$stage/"
+cp config/cards.example.yaml config/settings.example.yaml "$stage/examples/"
+if [[ "$platform" == darwin-arm64 ]]; then
+  mkdir "$stage/checks"
+  cp scripts/smoke_binary.py "$stage/checks/"
+fi
+tar -czf "dist/$archive" -C "$stage" .
+tar -xOzf "dist/$archive" ./LICENSE | cmp LICENSE -
+(
+  cd dist
+  if [[ "$platform" == darwin-arm64 ]]; then
+    shasum -a 256 "$archive" > "$archive.sha256"
+  else
+    sha256sum "$archive" > "$archive.sha256"
+  fi
+)
+echo "Built dist/$archive and dist/$archive.sha256"

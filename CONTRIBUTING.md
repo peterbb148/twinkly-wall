@@ -87,17 +87,41 @@ evidence in the PR and describe any device testing separately.
 3. Push review fixes to the same branch and respond to review threads. Each
    revision needs passing checks and a fresh approval if GitHub dismissed the
    previous approval.
-4. Contributor PRs require code-owner approval and **Required CI**. The sole
-   owner has a PR-only exception for the review rule on owner-authored PRs.
-   Required CI still applies. GitHub protects `main` against force pushes and
-   deletion.
+4. GitHub requires **Required CI** to pass, the PR branch to be up to date with
+   `main`, and all review conversations to be resolved. Contributor PRs also
+   require a code-owner approval. New commits dismiss stale approvals.
+5. The sole owner has a PR-only exception for the approval rule, used for
+   owner-authored PRs after review. The separate ruleset with no bypass still
+   requires CI, branch freshness, and resolved conversations. It also protects
+   `main` against force pushes and deletion.
 
-Check the PR's merge panel before marking it ready. Update your branch with
-`main` when needed and resolve review conversations with the reviewer.
-[Issue #108](https://github.com/peterbb148/twinkly-wall/issues/108) tracks
-enforcing branch freshness and resolved conversations.
-[Issue #109](https://github.com/peterbb148/twinkly-wall/issues/109) tracks
-required dependency review and CodeQL checks.
+Check the merge panel before merging. If GitHub reports that your branch is out
+of date, update it from `main`, then wait for the rerun and any fresh review.
+Reply to feedback and resolve review conversations after addressing them.
+The [Security workflow](.github/workflows/security.yml) reports
+**Dependency review**, **CodeQL (python)**, and **CodeQL (actions)** on PRs.
+These jobs run for documentation changes too. They run independently of the
+binary build scope. All three are required for merge alongside **Required CI**.
+CodeQL also runs on `main` and weekly. If a security job
+fails, open it in the PR's **Checks** tab to see whether dependency review
+reported a vulnerable dependency or CodeQL could not complete its analysis.
+Check the new commit's results after addressing the finding or run failure.
+[Issue #109](https://github.com/peterbb148/twinkly-wall/issues/109) records
+the security check rollout and verification.
+
+## Fork workflow verification
+
+This single-owner repository verifies the contribution workflow using GitHub’s
+configured approval policy, hosted pull-request runs, and a replay of fork
+events against the workflow rules. The replay covers both draft and ready PRs.
+For a cross-repository PR, **Dependency review** stays enabled and the job
+that prunes old binary artifacts is excluded. **Required CI** still checks
+the applicable build and test results.
+
+GitHub may hold a first-time contributor’s hosted run for maintainer approval.
+The verification record tracks which checks were replayed and which ran on
+GitHub. See [issue #100](https://github.com/peterbb148/twinkly-wall/issues/100)
+for the run links and coverage of the owner and contributor paths.
 
 ## Dependency maintenance
 
@@ -113,3 +137,10 @@ merge. Check Dependabot's update logs if a run fails or produces no PRs.
 Security updates are triggered separately from weekly version updates. Triage
 alerts privately. The locked dependency audit checks versions already in the
 lockfile and is separate from Dependabot's update jobs.
+
+The [locked dependency audit workflow](.github/workflows/dependency-audit.yml)
+runs on Wednesdays at 06:23 UTC on the default branch. The maintainer can
+also run **Locked dependency audit** manually in Actions. This workflow
+only audits the lockfile and has no binary or publishing jobs. Reproduce it
+with uv 0.12.5 and `uv audit --locked --python-version 3.11`. The maintainer
+triages failed runs and tracks fixes through the normal PR and review process.

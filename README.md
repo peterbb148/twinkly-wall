@@ -7,7 +7,7 @@ the daemon. For remote commands and the phone interface, see the companion
 [Twinkly MCP server](https://github.com/peterbb148/twinkly-mcp).
 
 [Get started](#quick-start) · [Contribute](CONTRIBUTING.md) ·
-[Build your first card](docs/FIRST_CARD.md)
+[Build your first card](docs/FIRST_CARD.md) · [Animation gallery](docs/gallery/README.md)
 
 ## Features
 
@@ -208,6 +208,9 @@ uv run twinkly-cli say mcp -i 5
 See the [contributor guide](CONTRIBUTING.md) for fork setup, hardware-free previews,
 local CI checks, and the pull request process. The [first-card tutorial](docs/FIRST_CARD.md)
 walks through a complete animation without hardware.
+
+Before a pull request can merge, its branch must be current with `main`,
+Required CI must pass, and review conversations must be resolved.
 
 ## Project Structure
 
