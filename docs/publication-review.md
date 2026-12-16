@@ -91,7 +91,11 @@ versioned directory, including bundled vendor notices when the wheel records
 them. The packager compares the archived notice tree with the generated tree
 before writing the checksum.
 
-This collection covers notice files present in installed distribution records.
-Verify any separate notices for the Python runtime, bundled native libraries,
-and vendored material whose notices are absent from those records. The
-historical artifacts and the publication decisions above are still open.
+The archive includes `PYTHON-LICENSE.txt` from the standard-library directory
+of the exact CPython runtime used to build the executable. The packager
+checks the extracted file byte for byte before writing the checksum.
+[CPython license and notices](https://docs.python.org/3/license.html)
+
+Verify separate notices for native libraries and vendored material whose
+notices are absent from the installed distribution records. The publication
+decisions above remain open.
