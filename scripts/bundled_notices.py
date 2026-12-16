@@ -29,7 +29,11 @@ def collect_notices(
         for file in files:
             if file.is_absolute() or ".." in file.parts:
                 continue
-            if file.name.upper().startswith(NOTICE_PREFIXES):
+            in_license_directory = any(
+                parent.name == "licenses" and parent.parent.name.endswith(".dist-info")
+                for parent in file.parents
+            )
+            if in_license_directory or file.name.upper().startswith(NOTICE_PREFIXES):
                 target = notice_dir / file
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(distribution.locate_file(file), target)

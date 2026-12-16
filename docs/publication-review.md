@@ -83,9 +83,10 @@ archives are unchanged. The third-party notice inventory remains separate.
 ## Python distribution notices in future native archives
 
 The native builders compare PyInstaller's input files with installed Python
-distribution records. Each new archive ships the available license, copying,
-notice, and copyright files for matching distributions under
-`third-party-notices/`. Paths are preserved inside each distribution's
+distribution records. Each new archive ships files from the wheel's
+[license directory](https://packaging.python.org/en/latest/specifications/binary-distribution-format/#the-dist-info-licenses-directory)
+and conventional license, copying, notice, and copyright files for matching
+distributions under `third-party-notices/`. Paths are preserved inside each distribution's
 versioned directory, including bundled vendor notices when the wheel records
 them. The packager compares the archived notice tree with the generated tree
 before writing the checksum.

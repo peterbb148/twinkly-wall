@@ -14,7 +14,7 @@ def test_collect_notices_copies_only_bundled_distributions(tmp_path: Path) -> No
         info.mkdir(parents=True)
         (info / "METADATA").write_text(f"Name: {package}\nVersion: 1\n")
         module = f"{package}.py"
-        notice = f"{info.name}/licenses/LICENSE.txt"
+        notice = f"{info.name}/licenses/terms/exception.md"
         vendor = f"{package}/_vendor/NOTICE"
         readme = f"{package}/README.md"
         for relative in (module, notice, vendor, readme):
@@ -33,7 +33,7 @@ def test_collect_notices_copies_only_bundled_distributions(tmp_path: Path) -> No
         destination,
     )
 
-    expected = {"included-1.dist-info/licenses/LICENSE.txt", "included/_vendor/NOTICE"}
+    expected = {"included-1.dist-info/licenses/terms/exception.md", "included/_vendor/NOTICE"}
     notice_dir = destination / "included-1"
     copied = {str(file.relative_to(notice_dir)) for file in notice_dir.rglob("*") if file.is_file()}
     assert copied == expected
