@@ -320,11 +320,11 @@ jobs:
 
   retain-binaries:
     needs: [test, macos-install, ubuntu-install, raspberry-pi-binary]
-    if: ${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ false }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: write
+      actions: read
     concurrency:
       group: twinklysay-binary-retention
       cancel-in-progress: false
