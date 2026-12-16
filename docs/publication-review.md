@@ -99,3 +99,12 @@ checks the extracted file byte for byte before writing the checksum.
 Verify separate notices for native libraries and vendored material whose
 notices are absent from the installed distribution records. The publication
 decisions above remain open.
+
+## Readline in Raspberry Pi archives
+
+The retained historical Raspberry Pi executable contains the Python Readline
+extension and `libreadline.so.8`. The current PyInstaller spec excludes
+Python's interactive line editor and checks the native inputs for separate
+Readline binaries. Use the archive viewer to check both names in a new
+Raspberry Pi build, and run the standard clean-install and CLI smoke checks.
+[Debian Readline package](https://packages.debian.org/en/trixie/libreadline8t64)

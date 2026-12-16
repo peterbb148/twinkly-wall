@@ -13,7 +13,14 @@ a = Analysis(
     pathex=[str(root / "src")],
     datas=[],
     hiddenimports=[],
+    # The CLI does not use Python's interactive line editor.
+    excludes=["readline"],
 )
+if any(
+    Path(name).name.startswith(("readline.", "libreadline.", "libreadline-"))
+    for name, _, _ in a.binaries
+):
+    raise SystemExit("The native CLI bundle unexpectedly contains Readline.")
 collect_notices = run_path(str(root / "scripts" / "bundled_notices.py"))["collect_notices"]
 collect_notices(
     (source for entries in (a.scripts, a.pure, a.binaries, a.datas) for _, source, _ in entries),
