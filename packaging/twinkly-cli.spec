@@ -1,7 +1,7 @@
 # PyInstaller bundles the Python runtime, embedded bitmap fonts, and dependency data.
 # User settings and images remain external; never embed local config/settings.yaml.
 import sys
-from importlib.metadata import distributions
+from importlib.metadata import distribution, distributions
 from pathlib import Path
 from runpy import run_path
 from shutil import copyfile
@@ -21,12 +21,18 @@ if any(
     for name, _, _ in a.binaries
 ):
     raise SystemExit("The native CLI bundle unexpectedly contains Readline.")
-collect_notices = run_path(str(root / "scripts" / "bundled_notices.py"))["collect_notices"]
+notice_functions = run_path(str(root / "scripts" / "bundled_notices.py"))
+collect_notices = notice_functions["collect_notices"]
 notice_directory = Path(workpath) / "third-party-notices"
 collect_notices(
     (source for entries in (a.scripts, a.pure, a.binaries, a.datas) for _, source, _ in entries),
     distributions(),
     notice_directory,
+)
+pydantic_core = distribution("pydantic-core")
+notice_functions["include_rust_source_notices"](
+    notice_directory / f"{pydantic_core.name}-{pydantic_core.version}",
+    root / "packaging" / f"pydantic-core-{pydantic_core.version}",
 )
 if sys.platform == "linux":
     collect_linux_notices = run_path(str(root / "scripts" / "linux_package_notices.py"))[
