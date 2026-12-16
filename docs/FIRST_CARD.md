@@ -145,3 +145,9 @@ existing catalog registration. A visual card alone can be added here.
 A change to the command payload, server validation, or remote controls may also
 require a companion Twinkly MCP change. Use the
 [architecture guide](ARCHITECTURE.md) for a local integration check.
+
+## Verify the published example
+
+The standard CI test suite reproduces these snippets in a temporary directory.
+To run that same check locally, use
+`uv run --locked pytest tests/test_first_card_tutorial.py`.
