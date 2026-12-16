@@ -79,3 +79,18 @@ The native builders now use a shared archive packager that includes the root
 `LICENSE` and verifies the archived bytes before writing the checksum. This
 covers newly built macOS, Ubuntu, and Raspberry Pi archives. The prior retained
 archives are unchanged. The third-party notice inventory remains separate.
+
+## Python distribution notices in future native archives
+
+The native builders compare PyInstaller's input files with installed Python
+distribution records. Each new archive ships the available license, copying,
+notice, and copyright files for matching distributions under
+`third-party-notices/`. Paths are preserved inside each distribution's
+versioned directory, including bundled vendor notices when the wheel records
+them. The packager compares the archived notice tree with the generated tree
+before writing the checksum.
+
+This collection covers notice files present in installed distribution records.
+Verify any separate notices for the Python runtime, bundled native libraries,
+and vendored material whose notices are absent from those records. The
+historical artifacts and the publication decisions above are still open.

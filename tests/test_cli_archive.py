@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+NOTICE_PATH = "third-party-notices/dependency-1/licenses/NOTICE"
+NOTICE_BYTES = b"example upstream notice\n"
 
 
 @pytest.fixture
@@ -28,12 +30,15 @@ def package_tree(tmp_path: Path) -> Path:
     binary.parent.mkdir()
     binary.write_bytes(b"test executable")
     binary.chmod(0o755)
+    notice = tmp_path / "build/twinkly-cli" / NOTICE_PATH
+    notice.parent.mkdir(parents=True)
+    notice.write_bytes(NOTICE_BYTES)
     return tmp_path
 
 
 @pytest.mark.parametrize("platform", ["darwin-arm64", "ubuntu-arm64", "raspberry-pi-arm64"])
-def test_archive_contains_project_license(package_tree: Path, platform: str) -> None:
-    """Check the license bytes, existing payload, and checksum for each target."""
+def test_archive_contains_project_license_and_notices(package_tree: Path, platform: str) -> None:
+    """Check the license, notice files, executable and checksum for each target."""
     subprocess.run(
         ["bash", "scripts/package_cli_binary.sh", platform, "0.2.3"],
         cwd=package_tree,
@@ -51,6 +56,9 @@ def test_archive_contains_project_license(package_tree: Path, platform: str) -> 
         license_file = payload.extractfile("./LICENSE")
         assert license_file is not None
         assert license_file.read() == (ROOT / "LICENSE").read_bytes()
+        notice_file = payload.extractfile(f"./{NOTICE_PATH}")
+        assert notice_file is not None
+        assert notice_file.read() == NOTICE_BYTES
         assert payload.getmember("./twinkly-cli").mode & 0o111
         assert payload.getmember("./examples/cards.example.yaml").isfile()
         assert payload.getmember("./examples/settings.example.yaml").isfile()

@@ -1,7 +1,9 @@
 # PyInstaller bundles the Python runtime, embedded bitmap fonts, and dependency data.
 # User settings and images remain external; never embed local config/settings.yaml.
 import sys
+from importlib.metadata import distributions
 from pathlib import Path
+from runpy import run_path
 
 root = Path(SPECPATH).parent
 a = Analysis(
@@ -9,6 +11,12 @@ a = Analysis(
     pathex=[str(root / "src")],
     datas=[],
     hiddenimports=[],
+)
+collect_notices = run_path(str(root / "scripts" / "bundled_notices.py"))["collect_notices"]
+collect_notices(
+    (source for entries in (a.scripts, a.pure, a.binaries, a.datas) for _, source, _ in entries),
+    distributions(),
+    Path(workpath) / "third-party-notices",
 )
 pyz = PYZ(a.pure)
 exe = EXE(
