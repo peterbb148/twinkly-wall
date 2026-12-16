@@ -1,4 +1,4 @@
-"""Collect upstream notice files from distributions used in a frozen CLI."""
+"""Collect upstream notices and SBOMs from distributions used in a frozen CLI."""
 
 import shutil
 from collections.abc import Iterable
@@ -13,7 +13,7 @@ def collect_notices(
     installed: Iterable[Distribution],
     destination: Path,
 ) -> None:
-    """Copy available notice files for distributions represented in the bundle."""
+    """Copy notices and SBOMs for distributions represented in the bundle."""
     sources = {Path(source).resolve() for source in bundled_sources}
     if destination.exists():
         shutil.rmtree(destination)
@@ -29,11 +29,11 @@ def collect_notices(
         for file in files:
             if file.is_absolute() or ".." in file.parts:
                 continue
-            in_license_directory = any(
-                parent.name == "licenses" and parent.parent.name.endswith(".dist-info")
+            in_wheel_metadata = any(
+                parent.name in {"licenses", "sboms"} and parent.parent.name.endswith(".dist-info")
                 for parent in file.parents
             )
-            if in_license_directory or file.name.upper().startswith(NOTICE_PREFIXES):
+            if in_wheel_metadata or file.name.upper().startswith(NOTICE_PREFIXES):
                 target = notice_dir / file
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(distribution.locate_file(file), target)

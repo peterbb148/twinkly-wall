@@ -118,3 +118,12 @@ records the bundled path, package, and installed version. The same directory
 contains the packages' copyright files and the common license texts those
 files reference. A build stops if a system file cannot be attributed.
 [Debian copyright files](https://www.debian.org/doc/debian-policy/ch-docs.html#copyright-information)
+
+## Wheel component inventories
+
+The archive preserves the software bills of materials (SBOMs) supplied by
+bundled wheels under their versioned directories in `third-party-notices/`.
+These are the wheel authors' component and license inventories for the
+distribution. They help trace embedded components such as Pydantic Core's
+Rust dependencies and Pillow's native libraries. Review the corresponding
+license and attribution texts separately. [PEP 770](https://peps.python.org/pep-0770/)
