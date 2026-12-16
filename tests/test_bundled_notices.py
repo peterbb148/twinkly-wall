@@ -17,11 +17,12 @@ def test_collect_notices_copies_only_bundled_distributions(tmp_path: Path) -> No
         notice = f"{info.name}/licenses/terms/exception.md"
         vendor = f"{package}/_vendor/NOTICE"
         readme = f"{package}/README.md"
-        for relative in (module, notice, vendor, readme):
+        sbom = f"{info.name}/sboms/components.cdx.json"
+        for relative in (module, notice, vendor, readme, sbom):
             source = site / relative
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text(relative)
-        records = (module, notice, vendor, readme, "../LICENSE")
+        records = (module, notice, vendor, readme, sbom, "../LICENSE")
         (info / "RECORD").write_text("".join(f"{relative},,\n" for relative in records))
 
     destination = tmp_path / "notices"
@@ -33,7 +34,11 @@ def test_collect_notices_copies_only_bundled_distributions(tmp_path: Path) -> No
         destination,
     )
 
-    expected = {"included-1.dist-info/licenses/terms/exception.md", "included/_vendor/NOTICE"}
+    expected = {
+        "included-1.dist-info/licenses/terms/exception.md",
+        "included-1.dist-info/sboms/components.cdx.json",
+        "included/_vendor/NOTICE",
+    }
     notice_dir = destination / "included-1"
     copied = {str(file.relative_to(notice_dir)) for file in notice_dir.rglob("*") if file.is_file()}
     assert copied == expected
