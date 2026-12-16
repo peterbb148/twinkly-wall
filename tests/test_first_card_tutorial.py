@@ -33,9 +33,14 @@ def test_first_card_tutorial(tmp_path: Path) -> None:
     registry = cards / "__init__.py"
     code = registry.read_text()
     anchor = "from .twinklysay import TwinklysayCard"
-    assert anchor in code
-    code = code.replace(anchor, registration + anchor, 1)
-    registry.write_text(code.replace("__all__ = [", '__all__ = [\n    "TutorialDotCard",', 1))
+    if registration.rstrip() not in code.splitlines():
+        assert anchor in code
+        code = code.replace(anchor, registration + anchor, 1)
+    export = '    "TutorialDotCard",'
+    if export not in code.splitlines():
+        assert "__all__ = [" in code
+        code = code.replace("__all__ = [", f"__all__ = [\n{export}", 1)
+    registry.write_text(code)
 
     (tmp_path / "tutorial-cards.yaml").write_text(playlist)
     (tmp_path / "test_tutorial_dot.py").write_text(focused_test)
@@ -44,10 +49,11 @@ def test_first_card_tutorial(tmp_path: Path) -> None:
         '    assert adaptive.output.splitlines() == ["Registered cards:", '
         '" - orientation_test [adaptive]"]'
     )
-    assert old_assertion in cli_tests
-    (tmp_path / "test_cli.py").write_text(
-        cli_tests.replace(old_assertion, catalog_assertion.rstrip(), 1)
-    )
+    catalog_assertion = catalog_assertion.rstrip()
+    if old_assertion in cli_tests:
+        cli_tests = cli_tests.replace(old_assertion, catalog_assertion, 1)
+    assert catalog_assertion in cli_tests
+    (tmp_path / "test_cli.py").write_text(cli_tests)
 
     env = {
         "HOME": str(tmp_path),
