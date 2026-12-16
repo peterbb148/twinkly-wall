@@ -106,6 +106,11 @@ CodeQL also runs on `main` and weekly. If a security job
 fails, open it in the PR's **Checks** tab to see whether dependency review
 reported a vulnerable dependency or CodeQL could not complete its analysis.
 Check the new commit's results after addressing the finding or run failure.
+A missing or failing required check prevents merge. If the branch is behind
+`main`, update it before checking the new run. On the latest commit, confirm
+**Required CI**, **Dependency review**, **CodeQL (python)**, and
+**CodeQL (actions)** all pass. If a security job remains pending after CI has
+finished, check the separate **Security** workflow run.
 [Issue #109](https://github.com/peterbb148/twinkly-wall/issues/109) records
 the security check rollout and verification.
 
