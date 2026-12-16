@@ -15,7 +15,7 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
 mkdir -p "$stage/examples"
-cp dist/twinkly-cli LICENSE "$stage/"
+cp dist/twinkly-cli LICENSE build/twinkly-cli/PYTHON-LICENSE.txt "$stage/"
 cp -R build/twinkly-cli/third-party-notices "$stage/"
 if [[ -z "$(ls -A "$stage/third-party-notices")" ]]; then
   echo 'No third-party notices were collected for the CLI archive.' >&2
@@ -29,6 +29,7 @@ fi
 # Keep macOS extended attributes out of the portable archive.
 COPYFILE_DISABLE=1 tar -czf "dist/$archive" -C "$stage" .
 tar -xOzf "dist/$archive" ./LICENSE | cmp LICENSE -
+tar -xOzf "dist/$archive" ./PYTHON-LICENSE.txt | cmp build/twinkly-cli/PYTHON-LICENSE.txt -
 mkdir "$stage/archive-check"
 tar -xzf "dist/$archive" -C "$stage/archive-check" ./third-party-notices
 diff -r "$stage/third-party-notices" "$stage/archive-check/third-party-notices"

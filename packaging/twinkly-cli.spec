@@ -4,6 +4,8 @@ import sys
 from importlib.metadata import distributions
 from pathlib import Path
 from runpy import run_path
+from shutil import copyfile
+from sysconfig import get_path
 
 root = Path(SPECPATH).parent
 a = Analysis(
@@ -17,6 +19,10 @@ collect_notices(
     (source for entries in (a.scripts, a.pure, a.binaries, a.datas) for _, source, _ in entries),
     distributions(),
     Path(workpath) / "third-party-notices",
+)
+copyfile(
+    Path(get_path("stdlib")) / "LICENSE.txt",
+    Path(workpath) / "PYTHON-LICENSE.txt",
 )
 pyz = PYZ(a.pure)
 exe = EXE(

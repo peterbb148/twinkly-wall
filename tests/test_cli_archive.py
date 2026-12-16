@@ -11,6 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 NOTICE_PATH = "third-party-notices/dependency-1/licenses/NOTICE"
 NOTICE_BYTES = b"example upstream notice\n"
+PYTHON_LICENSE_BYTES = b"example Python license\n"
 
 
 @pytest.fixture
@@ -33,6 +34,7 @@ def package_tree(tmp_path: Path) -> Path:
     notice = tmp_path / "build/twinkly-cli" / NOTICE_PATH
     notice.parent.mkdir(parents=True)
     notice.write_bytes(NOTICE_BYTES)
+    (tmp_path / "build/twinkly-cli/PYTHON-LICENSE.txt").write_bytes(PYTHON_LICENSE_BYTES)
     return tmp_path
 
 
@@ -56,6 +58,9 @@ def test_archive_contains_project_license_and_notices(package_tree: Path, platfo
         license_file = payload.extractfile("./LICENSE")
         assert license_file is not None
         assert license_file.read() == (ROOT / "LICENSE").read_bytes()
+        python_license = payload.extractfile("./PYTHON-LICENSE.txt")
+        assert python_license is not None
+        assert python_license.read() == PYTHON_LICENSE_BYTES
         notice_file = payload.extractfile(f"./{NOTICE_PATH}")
         assert notice_file is not None
         assert notice_file.read() == NOTICE_BYTES
