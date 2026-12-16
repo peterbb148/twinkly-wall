@@ -149,3 +149,18 @@ crate versions from the registry and verify them against its SHA-256 entries.
 Collect the source license, notice and copyright files, record their original
 paths and review exceptions before replacing the versioned snapshot.
 [Cargo registry checksum format](https://doc.rust-lang.org/stable/cargo/reference/registry-index.html)
+
+
+## Managed CPython native notices
+
+Native archives include Astral's 19 upstream license texts when the bundled
+libpython matches a verified Python Build Standalone release. The packager
+identifies the Apple Silicon runtime by its Mach-O UUID and the Ubuntu runtime
+by the SHA-256 of the libpython build input. The verified 3.11.16 and 3.11.17
+archives carry identical notice texts. Each packaged notice copy includes the
+matched release URL, source checksum, and original notice byte ranges.
+
+The existing CPython license and installed Debian package notices identify
+the Raspberry Pi runtime. Before distributing an archive built with a
+different Python source, check its native attribution against that source.
+[Astral distribution metadata](https://docs.astral.sh/python-build-standalone/distributions/)
