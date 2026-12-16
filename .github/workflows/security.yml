@@ -33,12 +33,6 @@ jobs:
           build-mode: none
       - uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
 
-      - name: Controlled required-check failure for issue 109
-        if: github.event_name == 'pull_request' && github.head_ref == 'codex/109-security-gate-recovery' && matrix.language == 'actions'
-        run: |
-          echo 'Expected failure for the required-check recovery test in #109.'
-          exit 1
-
   dependency-review:
     if: github.event_name == 'pull_request'
     name: Dependency review
