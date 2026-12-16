@@ -59,6 +59,7 @@ def test_archive_contains_project_license_and_notices(package_tree: Path, platfo
         notice_file = payload.extractfile(f"./{NOTICE_PATH}")
         assert notice_file is not None
         assert notice_file.read() == NOTICE_BYTES
+        assert not any(Path(name).name.startswith("._") for name in payload.getnames())
         assert payload.getmember("./twinkly-cli").mode & 0o111
         assert payload.getmember("./examples/cards.example.yaml").isfile()
         assert payload.getmember("./examples/settings.example.yaml").isfile()

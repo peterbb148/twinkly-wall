@@ -26,7 +26,8 @@ if [[ "$platform" == darwin-arm64 ]]; then
   mkdir "$stage/checks"
   cp scripts/smoke_binary.py "$stage/checks/"
 fi
-tar -czf "dist/$archive" -C "$stage" .
+# Keep macOS extended attributes out of the portable archive.
+COPYFILE_DISABLE=1 tar -czf "dist/$archive" -C "$stage" .
 tar -xOzf "dist/$archive" ./LICENSE | cmp LICENSE -
 mkdir "$stage/archive-check"
 tar -xzf "dist/$archive" -C "$stage/archive-check" ./third-party-notices
