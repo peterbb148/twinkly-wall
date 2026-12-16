@@ -43,6 +43,15 @@ copyfile(
     Path(get_path("stdlib")) / "LICENSE.txt",
     Path(workpath) / "PYTHON-LICENSE.txt",
 )
+include_managed_notices = run_path(str(root / "scripts" / "managed_python_notices.py"))[
+    "include_managed_python_notices"
+]
+include_managed_notices(
+    a.binaries,
+    root / "packaging" / "python-build-standalone-notices",
+    notice_directory / "python-build-standalone",
+    sys.platform,
+)
 pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
