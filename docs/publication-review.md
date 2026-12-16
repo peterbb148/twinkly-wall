@@ -127,3 +127,25 @@ These are the wheel authors' component and license inventories for the
 distribution. They help trace embedded components such as Pydantic Core's
 Rust dependencies and Pillow's native libraries. Review the corresponding
 license and attribution texts separately. [PEP 770](https://peps.python.org/pep-0770/)
+
+## Pydantic Core Rust source notices
+
+The three native wheels tested record the same 101 registry crate identities
+and SHA-256 hashes. The release archive preserves the exact upstream notice
+texts found in 99 checksum-verified crate archives. The accompanying manifest
+records the registry URL, source checksum, license expression, original file
+paths and exact byte ranges for the deduplicated notice texts. The build checks
+the manifest against the installed wheel's SBOM.
+
+The registry archives for r-efi and wit-bindgen-rt omit standalone license
+texts. Their verified crate manifests place them behind the UEFI and WASI
+Preview 2 branches of getrandom respectively. Those targets are outside the
+native CLI release platforms. The manifest retains both entries from the
+upstream inventory for traceability. The inventory describes the wheel
+publisher's Cargo graph, which can include target-specific or build-time code.
+
+To refresh this snapshot, use the new installed wheel's SBOM to download exact
+crate versions from the registry and verify them against its SHA-256 entries.
+Collect the source license, notice and copyright files, record their original
+paths and review exceptions before replacing the versioned snapshot.
+[Cargo registry checksum format](https://doc.rust-lang.org/stable/cargo/reference/registry-index.html)
