@@ -23,6 +23,11 @@ cards:
       "2026-12-02": "Pork Meatloaf with Sauce & Potatoes"
       "2026-12-03": "Tortellini with Ricotta, Spinach, Creamy Sauce and Chicken"
       "2026-12-04": "Turkey Meatballs in Curry with Rice & Chutney"
+      "2026-12-07": "Italian Minestrone Soup with Beans & Vegetables"
+      "2026-12-08": "Old Danish Stew with Veal, Potatoes, Black Peper and Bayleaves"
+      "2026-12-09": "Chicken Frikasse with Rice & Herbs"
+      "2026-12-10": "Linguine with Salmon and Lemon Sauce"
+      "2026-12-11": "Crispy Pork Belly with Chimmichurri, Loaded Potatoes with Bacon & Cheddar"
 
   # Merry Christmas
   - type: text
