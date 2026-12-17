@@ -3,9 +3,9 @@
 twinkly:
   host: "192.168.0.192"
   port: 80
-  orientation: bottom
-  mirror_h: true
-  mirror_v: false
+  orientation: left
+  mirror_h: false
+  mirror_v: true
 
 weather:
   # Copenhagen coordinates

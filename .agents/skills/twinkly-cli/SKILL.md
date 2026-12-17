@@ -24,6 +24,17 @@ For physical output, use settings with the intended wall's `twinkly.host`. `twin
 
 ## Check wall orientation and mirroring
 
+For the office wall, “wire on the left” means the controller leads are on the
+viewer's left when facing the wall. Use all three values in the settings file
+passed to the CLI:
+
+```yaml
+twinkly:
+  orientation: left
+  mirror_h: false
+  mirror_v: true
+```
+
 Run these commands from the repository root with the intended wall's settings.
 
 ```bash
