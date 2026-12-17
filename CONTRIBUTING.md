@@ -7,8 +7,9 @@ For server changes, see the [Twinkly MCP contributor guide](https://github.com/p
 ## Start with an issue
 
 Search the [issue tracker](https://github.com/peterbb148/twinkly-wall/issues) before
-opening a bug, feature, or card proposal. Describe the outcome and how to verify
-it, then agree on scope with the maintainer. Look for [good first issues](https://github.com/peterbb148/twinkly-wall/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+opening a bug, feature, or card proposal. Describe the problem and expected
+outcome. For bugs, include the version, environment, and steps to reproduce.
+Discuss larger changes with the maintainer before starting. Look for [good first issues](https://github.com/peterbb148/twinkly-wall/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 or browse [help wanted](https://github.com/peterbb148/twinkly-wall/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 The starter issues describe their setup and verification, including whether you
 need hardware or privileged access. For server or API work, see
@@ -79,54 +80,22 @@ evidence in the PR and describe any device testing separately.
 
 ## Open a pull request
 
-1. Push to your fork and open a draft PR targeting `peterbb148:main`. Include
-   `Closes #123` with your issue number, a summary, and your test results.
-2. GitHub may ask the maintainer to approve the first workflow run from a fork.
-   When **Required CI** passes and your change is ready, mark the same PR
-   **Ready for review**.
-3. Push review fixes to the same branch and respond to review threads. Each
-   revision needs passing checks and a fresh approval if GitHub dismissed the
-   previous approval.
-4. GitHub requires **Required CI** to pass, the PR branch to be up to date with
-   `main`, and all review conversations to be resolved. Contributor PRs also
-   require a code-owner approval. New commits dismiss stale approvals.
-5. The sole owner has a PR-only exception for the approval rule, used for
-   owner-authored PRs after review. The separate ruleset with no bypass still
-   requires CI, branch freshness, and resolved conversations. It also protects
-   `main` against force pushes and deletion.
+Push to your fork and open a PR against `main`. Summarize the change and
+include the checks you ran, their results, and any known limitations. Link any
+related issue or MCP PR. Use `Closes #123` with the applicable issue number when
+the PR completes it. For visual changes, attach a screenshot or GIF and say
+which orientations you checked and whether you used a physical display.
 
-Check the merge panel before merging. If GitHub reports that your branch is out
-of date, update it from `main`, then wait for the rerun and any fresh review.
-Reply to feedback and resolve review conversations after addressing them.
-The [Security workflow](.github/workflows/security.yml) reports
-**Dependency review**, **CodeQL (python)**, and **CodeQL (actions)** on PRs.
-These jobs run for documentation changes too. They run independently of the
-binary build scope. All three are required for merge alongside **Required CI**.
-CodeQL also runs on `main` and weekly. If a security job
-fails, open it in the PR's **Checks** tab to see whether dependency review
-reported a vulnerable dependency or CodeQL could not complete its analysis.
-Check the new commit's results after addressing the finding or run failure.
-A missing or failing required check prevents merge. If the branch is behind
-`main`, update it before checking the new run. On the latest commit, confirm
-**Required CI**, **Dependency review**, **CodeQL (python)**, and
-**CodeQL (actions)** all pass. If a security job remains pending after CI has
-finished, check the separate **Security** workflow run.
-[Issue #109](https://github.com/peterbb148/twinkly-wall/issues/109) records
-the security check rollout and verification.
+GitHub requires maintainer approval before running workflows from external
+forks. Before merge, the branch must be current, all four required checks must
+pass, and review conversations must be resolved. The checks are **Required CI**,
+**Dependency review**, **CodeQL (python)**, and **CodeQL (actions)**. The
+[Security workflow](.github/workflows/security.yml) runs on documentation PRs
+too, and CodeQL also runs on `main` and weekly.
 
-## Fork workflow verification
-
-This single-owner repository verifies the contribution workflow using GitHub’s
-configured approval policy, hosted pull-request runs, and a replay of fork
-events against the workflow rules. The replay covers both draft and ready PRs.
-For a cross-repository PR, **Dependency review** stays enabled and the job
-that prunes old binary artifacts is excluded. **Required CI** still checks
-the applicable build and test results.
-
-GitHub may hold a first-time contributor’s hosted run for maintainer approval.
-The verification record tracks which checks were replayed and which ran on
-GitHub. See [issue #100](https://github.com/peterbb148/twinkly-wall/issues/100)
-for the run links and coverage of the owner and contributor paths.
+Contributor PRs need one code-owner approval. New commits dismiss stale
+approvals. The maintainer can use a PR-only exception for code-owner approval on
+their own PRs.
 
 ## Dependency maintenance
 
