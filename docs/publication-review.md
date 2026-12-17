@@ -160,6 +160,8 @@ by the SHA-256 of the libpython build input. The verified 3.11.16 and 3.11.17
 archives carry identical notice texts. Each packaged notice copy includes the
 matched release URL, source checksum, and original notice byte ranges.
 
+The hosted Apple Silicon and Ubuntu release jobs use managed CPython 3.11.16.
+They check the managed runtime provenance entry before uploading each archive.
 The existing CPython license and installed Debian package notices identify
 the Raspberry Pi runtime. Before distributing an archive built with a
 different Python source, check its native attribution against that source.
