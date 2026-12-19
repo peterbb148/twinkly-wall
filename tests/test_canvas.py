@@ -143,3 +143,25 @@ def test_gradient_horizontal():
     # Middle should be gray-ish
     mid = canvas.get_pixel(5, 0)
     assert 100 < mid[0] < 200
+
+
+def test_gradient_vertical():
+    """The gradient should vary by row and fill every column."""
+    canvas = Canvas(width=5, height=3)
+    top = (200, 20, 10)
+    bottom = (10, 121, 250)
+    canvas.gradient_vertical(top, bottom)
+
+    for x in range(canvas.width):
+        assert canvas.get_pixel(x, 0) == top
+        assert canvas.get_pixel(x, 1) == (105, 70, 130)
+        assert canvas.get_pixel(x, 2) == bottom
+
+
+def test_gradient_vertical_single_row():
+    """A single row uses the top color (zero interpolation)."""
+    canvas = Canvas(width=5, height=1)
+    canvas.gradient_vertical(RED, WHITE)
+
+    for x in range(canvas.width):
+        assert canvas.get_pixel(x, 0) == RED
