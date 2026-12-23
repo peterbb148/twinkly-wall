@@ -131,6 +131,24 @@ def test_blit_with_transparency():
     assert canvas.get_pixel(1, 1) == WHITE  # Transparent, not overwritten
 
 
+def test_gradient_vertical():
+    canvas = Canvas(width=5, height=3)
+    top = (10, 100, 200)
+    bottom = (90, 60, 20)
+    canvas.gradient_vertical(top, bottom)
+
+    for y, expected in enumerate((top, (50, 80, 110), bottom)):
+        for x in range(canvas.width):
+            assert canvas.get_pixel(x, y) == expected
+
+
+def test_gradient_vertical_single_row_uses_top_color():
+    canvas = Canvas(width=4, height=1)
+    canvas.gradient_vertical(RED, WHITE)
+    for x in range(canvas.width):
+        assert canvas.get_pixel(x, 0) == RED
+
+
 def test_gradient_horizontal():
     """Horizontal gradient should interpolate colors."""
     canvas = Canvas(width=10, height=1)
